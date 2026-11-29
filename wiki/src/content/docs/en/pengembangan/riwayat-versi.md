@@ -5,6 +5,15 @@ description: Si Ngacir's change notes, from the first playable version to the la
 
 All versions can be downloaded on [itch.io](https://cyphera-game.itch.io/si-ngacir).
 
+## v0.17.0 — November 29, 2026
+
+- **Masbro Shop** (GDD section 12): 5 customization slots (Outfit, Head Orange, Hat, Glasses, Bag), **Free / Standard / Rare / Legend** tiers, and 12 new items: Chill Masbro, Meatball Vendor, Ride-Hailing, Kedai Chill CEO, City Hall Sultan, Fresh Mini Orange, Japanese Yuzu, Crystal Orange Crown, Ngacir Intern Cap, Roadwork Hard Hat, No-Melt Thermal Bag, and Cardboard Jetpack.
+- **Try before you buy:** tap an item to try it on in the preview; coins are only spent when you press Buy.
+- **Achievement rewards:** finish Day 1, deliver a package in 100% condition, or without any collision to unlock Free items. Rewards appear on the result card.
+- **Legend** items can be tried on and will be sold as in-app purchases in the Play Store version.
+- **In-game updates** (Android & Windows): when online, the main menu announces new versions. Content updates download right away and apply the next time you open the game, no reinstall. New settings: **Settings → Updates**.
+- Existing players keep every item; the orange moves to its own Orange slot.
+
 ## v0.16.0 — November 25, 2026
 
 - **Endless Mode (Overtime Shift):** a continuous 2D street scrolling upward. Pick up a package at the kiosk, deliver it to the customer, and earn score, streak coins, and extra ETA time with no scene break. The further you go the busier it gets: rivers and rafts, Kuro with banana peels, Pak Buldog, and rain. High score and best delivery count are saved permanently. Available from the Main Menu and the Ending screen.

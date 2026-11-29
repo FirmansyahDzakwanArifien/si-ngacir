@@ -5,6 +5,15 @@ description: Catatan perubahan Si Ngacir dari versi pertama yang bisa dimainkan 
 
 Semua versi bisa diunduh di [itch.io](https://cyphera-game.itch.io/si-ngacir).
 
+## v0.17.0 — 29 November 2026
+
+- **Masbro Shop** (GDD bagian 12): 5 slot kustomisasi (Kostum, Jeruk Kepala, Topi, Kacamata, Tas), tier **Free / Standard / Rare / Legend**, dan 12 item baru: Masbro Santai, Abang Bakso, Ojol, CEO Kedai Chill, Sultan Balai Kota, Jeruk Mini Segar, Jeruk Yuzu Jepang, Mahkota Kristal Jeruk, Topi Magang Ngacir, Helm Proyek Anti Galian, Tas Termal Anti Meleleh, dan Ransel Jet Kardus.
+- **Coba sebelum beli:** ketuk item untuk mencobanya di pratinjau; koin baru terpakai saat menekan Beli.
+- **Hadiah pencapaian:** selesaikan Hari 1, antar paket dengan kondisi 100%, atau tanpa tabrakan untuk membuka item Free. Hadiah tampil di kartu hasil.
+- Item **Legend** bisa dicoba, dan akan dijual lewat pembelian dalam aplikasi di versi Play Store.
+- **Update dari dalam game** (Android & Windows): saat online, menu utama memberi tahu versi baru. Update konten diunduh langsung dan aktif saat game dibuka lagi, tanpa pasang ulang. Pengaturan baru: **Pengaturan → Update**.
+- Pemain lama tetap memiliki semua item; jeruk pindah ke slot Jeruk sendiri.
+
 ## v0.16.0 — 25 November 2026
 
 - **Mode Endless (Shift Lembur):** jalan 2D yang terus menyambung ke atas. Ambil paket di kios, antar ke pelanggan, dapat skor, koin streak, dan tambahan waktu ETA tanpa jeda. Makin jauh makin padat: sungai dan rakit, Kuro dengan kulit pisang, Pak Buldog, dan hujan. Rekor (skor dan jumlah antaran terbaik) tersimpan permanen. Bisa dibuka dari Menu Utama dan layar Ending.
