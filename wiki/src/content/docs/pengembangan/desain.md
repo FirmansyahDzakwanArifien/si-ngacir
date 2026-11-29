@@ -99,7 +99,7 @@ Beberapa ide GDD yang sudah diwujudkan dan dikembangkan lebih jauh:
 
 | Ide di GDD | Di dalam game |
 | --- | --- |
-| Customization capybara bila scope memungkinkan | [Toko Masbro](/fitur/toko/) dengan 12 aksesori, termasuk Jeruk Kepala bawaan |
+| Customization capybara bila scope memungkinkan | [Masbro Shop](/fitur/toko/) dengan 24 item di 5 slot (GDD bagian 12) |
 | Side character selain Masbro | Bos Koko, Nana, Kuro, Pak Buldog, Pemilik Lahan, Pak Wali Kota, dan warga jalanan |
 | Musuh dan hazard | Kuro dan kulit pisangnya, Pak Buldog, kucing jalanan, hujan, lubang, sungai |
 | Pilihan Retry / Return to Menu | Ditambah **Lanjut dari Pos** (checkpoint) |

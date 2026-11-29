@@ -99,7 +99,7 @@ Some GDD ideas that have been realized and expanded on:
 
 | Idea in the GDD | In the game |
 | --- | --- |
-| Capybara customization if scope allows | [Masbro's Shop](/en/fitur/toko/) with 12 accessories, including the free Head Orange |
+| Capybara customization if scope allows | [Masbro Shop](/en/fitur/toko/) with 24 items across 5 slots (GDD section 12) |
 | Side characters besides Masbro | Boss Koko, Nana, Kuro, Pak Buldog, the Landlord, Mr. Mayor, and the street folk |
 | Enemies and hazards | Kuro and his banana peels, Pak Buldog, street cats, rain, potholes, rivers |
 | Retry / Return to Menu options | Plus **Continue from Checkpoint** |

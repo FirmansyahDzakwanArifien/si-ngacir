@@ -63,6 +63,8 @@ func _ready() -> void:
 	var inside := VBoxContainer.new()
 	inside.add_theme_constant_override("separation", 10)
 	card.add_child(inside)
+	# Pemberitahuan update (tersembunyi bila tidak ada).
+	inside.add_child(UpdateBanner.new())
 	inside.add_child(_wallet_row())
 
 	var first: Button
@@ -80,7 +82,7 @@ func _ready() -> void:
 	var endless := _button("Mode Endless", GameState.start_endless)
 	UiTheme.make_accent(endless)
 	inside.add_child(endless)
-	secondary.append(_button("Toko Masbro", Transition.change_scene.bind(GameState.SHOP_SCENE)))
+	secondary.append(_button("Masbro Shop", Transition.change_scene.bind(GameState.SHOP_SCENE)))
 	secondary.append(_button("Pengaturan", _on_settings_pressed))
 	secondary.append(_button("Album Cerita", Transition.change_scene.bind(GameState.ALBUM_SCENE)))
 	if not OS.has_feature("web"):
@@ -109,6 +111,9 @@ func _ready() -> void:
 	_fit()
 	_first_button = first
 	first.grab_focus.call_deferred()
+	# Sampai di menu = paket update (bila ada) berjalan normal. Lalu cek versi baru di latar belakang.
+	Updater.mark_boot_ok()
+	Updater.check()
 
 
 ## Ukuran logo dan kartu mengikuti lebar & tinggi layar.

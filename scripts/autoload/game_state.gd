@@ -33,9 +33,9 @@ const SAVE_PATH := "user://save.cfg"
 ## Dompet koin dan koleksi aksesori; tidak terhapus oleh "Mulai Baru".
 const PROFILE_PATH := "user://profile.cfg"
 const SHOP_SCENE := "res://scenes/shop.tscn"
-## Aksesori bawaan: kacamata ala poster dan jeruk khas Masbro. Dimiliki dan dipakai sejak awal
-## (bisa dilepas di toko).
-const STARTER_ITEMS: Array[StringName] = [&"kacamata_piksel", &"jeruk"]
+## Item bawaan (GDD: Masbro Santai + jeruk standar). Dimiliki dan dipakai sejak awal (bisa dilepas).
+## Kacamata piksel dulu bawaan; profil lama tetap memilikinya, pemain baru membukanya lewat pencapaian.
+const STARTER_ITEMS: Array[StringName] = [&"jeruk", &"outfit_santai"]
 const ALBUM_SCENE := "res://scenes/album.tscn"
 ## Ringkasan "Sebelumnya…" saat melanjutkan, per hari: [teks, gambar].
 const RECAPS := [
@@ -299,12 +299,15 @@ func add_coins(amount: int, save := true) -> void:
 		save_profile()
 
 
-## Beli aksesori bila koin cukup. Mengembalikan true bila berhasil (atau sudah punya).
+## Beli item dengan koin bila cukup. Mengembalikan true bila berhasil (atau sudah punya).
+## Item Free (hadiah pencapaian) dan Legend (eksklusif) tidak bisa dibeli dengan koin.
 func buy(id: StringName) -> bool:
 	if id in owned:
 		return true
 	var entry := Cosmetics.item(id)
-	if entry.is_empty() or wallet < entry["price"]:
+	if entry.is_empty() or entry["tier"] == Cosmetics.Tier.FREE or entry["tier"] == Cosmetics.Tier.LEGEND:
+		return false
+	if wallet < entry["price"]:
 		return false
 	wallet -= entry["price"]
 	owned.append(id)
@@ -312,17 +315,46 @@ func buy(id: StringName) -> bool:
 	return true
 
 
-## Pakai aksesori milik sendiri; memakai lagi yang sedang dipakai akan melepasnya.
-func toggle_equip(id: StringName) -> void:
+## Pakai item milik sendiri; memakai lagi yang sedang dipakai akan melepasnya.
+## Bila slotnya sedang tertutup kostum (misalnya helm Ojol menutupi topi), kostum itu dilepas
+## supaya item baru terlihat. Mengembalikan id kostum yang dilepas, atau &"".
+func toggle_equip(id: StringName) -> StringName:
 	var entry := Cosmetics.item(id)
 	if entry.is_empty() or not id in owned:
-		return
+		return &""
 	var slot: int = entry["slot"]
+	var removed := &""
 	if equipped.get(slot) == id:
 		equipped.erase(slot)
 	else:
 		equipped[slot] = id
+		for other_slot: int in equipped.keys():
+			var other: StringName = equipped[other_slot]
+			if other_slot != slot and slot in Cosmetics.item(other).get("hides", []):
+				equipped.erase(other_slot)
+				removed = other
 	save_profile()
+	return removed
+
+
+## Buka item hadiah dari hasil satu pengiriman Story Mode. Mengembalikan id item yang baru terbuka.
+func grant_rewards(day_number: int, damage: int, collisions: int, checkpoint_uses: int) -> Array[StringName]:
+	var achieved: Array[StringName] = []
+	if day_number == 1:
+		achieved.append(&"day1")
+	if damage == 0 and checkpoint_uses == 0:
+		achieved.append(&"perfect")
+	if collisions == 0:
+		achieved.append(&"no_hit")
+	var unlocked: Array[StringName] = []
+	for achievement in achieved:
+		for id in Cosmetics.rewards_for(achievement):
+			if not id in owned:
+				owned.append(id)
+				unlocked.append(id)
+	if not unlocked.is_empty():
+		save_profile()
+	return unlocked
 
 
 func equipped_ids() -> Array:
@@ -390,8 +422,23 @@ func load_profile() -> void:
 	endless_best_score = int(config.get_value("profile", "endless_best_score", 0))
 	endless_best_orders = int(config.get_value("profile", "endless_best_orders", 0))
 	# Profil lama (sebelum jeruk) hanya mencatat kacamata bawaan sebagai bool.
-	if config.get_value("profile", "starter_given", false) and not STARTER_ITEMS[0] in starters_given:
-		starters_given.append(STARTER_ITEMS[0])
+	if config.get_value("profile", "starter_given", false) and not &"kacamata_piksel" in starters_given:
+		starters_given.append(&"kacamata_piksel")
+	_migrate_equipped()
+
+
+## Profil sebelum v0.17 menyimpan jeruk di slot topi; kini jeruk punya slot sendiri.
+## Item yang tidak dikenal lagi (atau tidak dimiliki) dilepas.
+func _migrate_equipped() -> void:
+	for slot: int in equipped.keys():
+		var id: StringName = equipped[slot]
+		var entry := Cosmetics.item(id)
+		if entry.is_empty() or not id in owned:
+			equipped.erase(slot)
+		elif entry["slot"] != slot:
+			equipped.erase(slot)
+			if not equipped.has(entry["slot"]):
+				equipped[entry["slot"]] = id
 
 
 func reset_profile() -> void:

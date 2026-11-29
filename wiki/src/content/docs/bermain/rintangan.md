@@ -39,7 +39,7 @@ Jika paket hancur **setelah** melewati Pos, kamu bisa memilih **Lanjut dari Pos*
 
 | Item | Efek |
 | --- | --- |
-| <img class="sprite" src="/img/sprites/item_coin.svg" alt="" /> **Koin** | Langsung masuk dompet (angka koin di bar atas) untuk belanja di [Toko Masbro](/fitur/toko/), dan +Rp1.000 per koin ke upah sebagai *Bonus koin* |
+| <img class="sprite" src="/img/sprites/item_coin.svg" alt="" /> **Koin** | Langsung masuk dompet (angka koin di bar atas) untuk belanja di [Masbro Shop](/fitur/toko/), dan +Rp1.000 per koin ke upah sebagai *Bonus koin* |
 | <img class="sprite" src="/img/sprites/item_helmet.svg" alt="" /> **Helm** | Gelembung pelindung: menahan 1 tabrakan, lubang, atau tercebur tanpa merusak paket ("TENG!") |
 | <img class="sprite" src="/img/sprites/item_shoes.svg" alt="" /> **Sepatu** | Langkah 40% lebih cepat selama 8 detik |
 

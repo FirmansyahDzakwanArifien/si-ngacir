@@ -3,7 +3,8 @@ name: Build & Release
 # Kapan workflow jalan (hemat menit Actions: satu tree cukup dibangun sekali per tahap):
 # - PR ke dev/main      : import + export + cek isi build (artifact 5 hari). Push baru ke PR yang
 #                         sama membatalkan run lama.
-# - push tag v*         : build + GitHub Release (zip Web, zip Windows, APK, manual) + itch.io
+# - push tag v*         : build + GitHub Release (zip Web, zip Windows, APK, manual, paket update
+#                         konten .pck + update.json untuk update dari dalam game) + itch.io
 #                         (+ GitHub Pages bila DEPLOY_PAGES=true)
 # - manual (Actions tab): tombol "Run workflow"; centang `itch` untuk mengunggah ulang tag ke itch.io
 # - push ke main       : tidak membangun ulang game (isinya sama dengan PR yang sudah lolos); hanya
@@ -182,6 +183,10 @@ jobs:
           mkdir -p ~/webtpl
           cp bin/godot.web.template_release.wasm32*.zip ~/webtpl/web_nothreads_release.zip
 
+      # Sidik COMPAT untuk update konten (scripts/autoload/updater.gd). Harus sebelum import/export.
+      - name: Stamp build
+        run: python3 .github/godot/stamp_build.py | tee compat.txt
+
       - name: Import project
         run: |
           godot=~/godot/Godot_v${GODOT_VERSION}-stable_linux.x86_64
@@ -217,8 +222,11 @@ jobs:
           fi
           "$godot" --headless --path . --export-release "Web" builds/web/index.html
           "$godot" --headless --path . --export-release "Windows Desktop" builds/windows/SiNgacir.exe
+          # Paket konten Windows untuk update dari dalam game (tanpa unduh ulang zip).
+          "$godot" --headless --path . --export-pack "Windows Desktop" builds/SiNgacir-windows.pck
           test -f builds/web/index.wasm
           test -f builds/windows/SiNgacir.exe
+          test -f builds/SiNgacir-windows.pck
           {
             echo '| File | Ukuran | gzip |'
             echo '| --- | --- | --- |'
@@ -240,6 +248,8 @@ jobs:
           (cd builds/web && zip -qr ../../SiNgacir-web.zip .)
           (cd builds/windows && zip -qr ../../SiNgacir-windows.zip .)
           cp docs/MANUAL.md SiNgacir-MANUAL.md
+          cp builds/SiNgacir-windows.pck SiNgacir-windows.pck
+          cp compat.txt SiNgacir-compat-windows.txt
           ls -la SiNgacir-*
 
       - name: Upload builds
@@ -333,6 +343,9 @@ jobs:
           EOF
           done
 
+      - name: Stamp build
+        run: python3 .github/godot/stamp_build.py | tee compat.txt
+
       - name: Import & export APK
         run: |
           godot=~/godot/Godot_v${GODOT_VERSION}-stable_linux.x86_64
@@ -345,12 +358,19 @@ jobs:
           "$godot" --headless --path . --export-release "Android" builds/android/SiNgacir.apk 2>&1 | tee export.log
           test -f builds/android/SiNgacir.apk
           cp builds/android/SiNgacir.apk SiNgacir-android.apk
+          # Paket konten Android untuk update dari dalam game (tanpa pasang ulang APK).
+          "$godot" --headless --path . --export-pack "Android" SiNgacir-android.pck
+          test -f SiNgacir-android.pck
+          cp compat.txt SiNgacir-compat-android.txt
           echo "APK: $(du -k SiNgacir-android.apk | cut -f1) KB, versi $name ($GITHUB_RUN_NUMBER)" >> "$GITHUB_STEP_SUMMARY"
 
       - uses: actions/upload-artifact@v6
         with:
           name: si-ngacir-android
-          path: SiNgacir-android.apk
+          path: |
+            SiNgacir-android.apk
+            SiNgacir-android.pck
+            SiNgacir-compat-android.txt
           retention-days: ${{ github.event_name == 'pull_request' && 5 || 14 }}
 
   release:
@@ -367,6 +387,36 @@ jobs:
           pattern: si-ngacir-*
           merge-multiple: true
 
+      # Manifest update dari dalam game: dibaca lewat releases/latest/download/update.json.
+      - name: Update manifest
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, os, sys
+          from pathlib import Path
+          tag = os.environ["GITHUB_REF_NAME"]
+          repo = os.environ["GITHUB_REPOSITORY"]
+          compat = {p: Path(f"SiNgacir-compat-{p}.txt").read_text().strip() for p in ("android", "windows")}
+          if len(set(compat.values())) != 1:
+              sys.exit(f"Sidik COMPAT Android dan Windows berbeda: {compat}")
+          def info(name):
+              data = Path(name).read_bytes()
+              return len(data), hashlib.sha256(data).hexdigest()
+          platforms = {}
+          for plat, app in (("android", "SiNgacir-android.apk"), ("windows", "SiNgacir-windows.zip")):
+              size, sha = info(f"SiNgacir-{plat}.pck")
+              platforms[plat] = {"pck": f"SiNgacir-{plat}.pck", "size": size, "sha256": sha,
+                                 "app": app, "app_size": info(app)[0]}
+          manifest = {
+              "version": tag.removeprefix("v"),
+              "compat": compat["android"],
+              "base_url": f"https://github.com/{repo}/releases/download/{tag}/",
+              "page": f"https://github.com/{repo}/releases/tag/{tag}",
+              "platforms": platforms,
+          }
+          Path("update.json").write_text(json.dumps(manifest, indent=2))
+          print(json.dumps(manifest, indent=2))
+          PY
+
       - uses: softprops/action-gh-release@v3
         with:
           name: Si Ngacir ${{ github.ref_name }}
@@ -375,6 +425,9 @@ jobs:
             SiNgacir-windows.zip
             SiNgacir-android.apk
             SiNgacir-MANUAL.md
+            SiNgacir-android.pck
+            SiNgacir-windows.pck
+            update.json
           generate_release_notes: true
           body: |
             ## Download
@@ -387,6 +440,10 @@ jobs:
             | **Manual** | `SiNgacir-MANUAL.md` | Storyline, kontrol, cara main |
 
             Windows SmartScreen: pilih **More info → Run anyway**.
+
+            Sudah memasang versi sebelumnya (v0.17.0 ke atas)? Buka game saat online: menu utama
+            menawarkan update. Update konten diunduh langsung dari dalam game, tanpa pasang ulang.
+            File `.pck` dan `update.json` dipakai oleh fitur itu, tidak perlu diunduh manual.
 
   pages:
     name: Deploy GitHub Pages

@@ -850,7 +850,7 @@ func _collect_item(cell: Vector2i) -> void:
 		&"coin":
 			AudioManager.play_sfx(&"coin", 0.12)
 			coins += 1
-			# Koin langsung masuk dompet, jadi angka di bar atas sama dengan di Toko Masbro
+			# Koin langsung masuk dompet, jadi angka di bar atas sama dengan di Masbro Shop
 			# dan tidak hilang walau paket hancur atau hari diulang.
 			GameState.add_coins(1, false)
 			_hud.update_coins(GameState.wallet)
@@ -1104,6 +1104,10 @@ func _deliver() -> void:
 	var report := DeliveryReport.evaluate(day, damage, collisions, elapsed, coins, checkpoint_uses)
 	GameState.record_delivery(day, report.wage)
 	GameState.last_day_good = report.integrity >= GOOD_DAY_INTEGRITY
+	# Hadiah Masbro Shop (item Free) dari pencapaian pengiriman ini.
+	var rewards: Array[StringName] = []
+	if not GameState.is_endless:
+		rewards = GameState.grant_rewards(day.day, damage, collisions, checkpoint_uses)
 	GameState.save_profile()
 	AudioManager.stop_voices()
 	AudioManager.play_sfx(&"delivery")
@@ -1114,7 +1118,7 @@ func _deliver() -> void:
 	var view := get_viewport().get_visible_rect().size
 	if not Accessibility.reduce_motion:
 		Effects.confetti(_hud, Vector2(view.x / 2.0, 0), view.x)
-	_hud.show_result(report, _next_button_text())
+	_hud.show_result(report, _next_button_text(), rewards)
 
 
 func _fail() -> void:

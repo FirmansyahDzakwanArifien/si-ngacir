@@ -46,7 +46,7 @@ Satu kali tekan = satu langkah. Tahan tombol arah sebentar untuk melangkah terus
 | --- | --- |
 | **Lanjutkan** | Melanjutkan dari hari terakhir yang belum selesai, diawali ringkasan singkat **Sebelumnya…** |
 | **Mulai Baru** | Memulai dari awal. Tekan dua kali, karena progres lama terhapus |
-| **Toko Masbro** | Belanja aksesori dengan koin. Lihat [Toko Masbro](/fitur/toko/) |
+| **Masbro Shop** | Kustomisasi kosmetik Masbro dengan koin. Lihat [Masbro Shop](/fitur/toko/) |
 | **Album Cerita** | Menonton ulang cutscene. Lihat [Cutscene & Album](/fitur/album/) |
 | **Pengaturan** | Volume, bahasa, layar penuh, tips tutorial, aksesibilitas. Lihat [Pengaturan](/fitur/pengaturan/) |
 | **Keluar** | Menutup game (desktop) |
