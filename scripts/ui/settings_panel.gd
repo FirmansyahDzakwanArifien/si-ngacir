@@ -128,6 +128,38 @@ func _ready() -> void:
 	tips.toggled.connect(GameState.set_tips_enabled)
 	column.add_child(tips)
 
+	if Updater.is_supported():
+		column.add_child(_section("Update"))
+		var version := Label.new()
+		version.text = tr("Versi %s") % Updater.current_version + 				(tr(" (update konten terpasang)") if Updater.active_patch != "" else "")
+		version.add_theme_font_size_override("font_size", 15)
+		version.add_theme_color_override("font_color", Palette.TEXT_SOFT)
+		column.add_child(version)
+		var auto_check := CheckButton.new()
+		auto_check.text = "Cek update otomatis saat online"
+		auto_check.button_pressed = Updater.auto_check()
+		auto_check.toggled.connect(Updater.set_auto_check)
+		column.add_child(auto_check)
+		var auto_download := CheckButton.new()
+		auto_download.text = "Unduh update konten otomatis (hemat kuota: matikan)"
+		auto_download.button_pressed = Updater.auto_download()
+		auto_download.toggled.connect(Updater.set_auto_download)
+		column.add_child(auto_download)
+		var check_now := Button.new()
+		check_now.text = "Cek update sekarang"
+		check_now.custom_minimum_size = Vector2(0, 36)
+		check_now.add_theme_font_size_override("font_size", 16)
+		check_now.pressed.connect(func() -> void:
+			check_now.text = tr("Mengecek...")
+			check_now.disabled = true
+			Updater.check(true))
+		Updater.state_changed.connect(func() -> void:
+			if Updater.state == Updater.State.CHECKING:
+				return
+			check_now.disabled = false
+			check_now.text = tr("Versi terbaru sudah terpasang") if Updater.state == Updater.State.IDLE 					and Updater.kind == Updater.Kind.NONE else tr("Update ditemukan, lihat menu utama"))
+		column.add_child(check_now)
+
 	var back := Button.new()
 	back.text = "Kembali"
 	back.custom_minimum_size = Vector2(0, 36)

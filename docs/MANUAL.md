@@ -241,17 +241,23 @@ Jika paket hancur **setelah** melewati Pos, kamu bisa memilih **Lanjut dari Pos*
 
 ---
 
-## 8. Toko Masbro
+## 8. Masbro Shop
 
-Koin yang dipungut di jalan **langsung masuk dompet** (angkanya terlihat di bar atas, sama dengan di toko) dan tetap tersimpan walau paket hancur atau hari diulang. Saat paket sampai, koin juga menambah upah (*Bonus koin*). Belanjakan di **Toko Masbro** (menu utama):
+Koin yang dipungut di jalan **langsung masuk dompet** (angkanya terlihat di bar atas, sama dengan di toko) dan tetap tersimpan walau paket hancur atau hari diulang. Saat paket sampai, koin juga menambah upah (*Bonus koin*). Belanjakan di **Masbro Shop** (menu utama). Semua item **kosmetik murni**: tidak mengubah kecepatan, ketahanan paket, maupun ETA.
 
 | Slot | Pilihan |
 | --- | --- |
-| Topi | Jeruk Kepala (gratis), Caping, Beanie, Topi Koki, Mahkota |
-| Kacamata | Piksel (gratis), Bulat, Hitam, Bintang |
-| Tas | Pink, Oranye, Kucing |
+| Kostum | Masbro Santai (bawaan), Masbro Abang Bakso, Masbro Ojol, Masbro CEO Kedai Chill\*, Masbro Sultan Balai Kota\* |
+| Jeruk | Jeruk Kepala (bawaan), Jeruk Mini Segar (hadiah), Jeruk Yuzu Jepang, Mahkota Kristal Jeruk\* |
+| Topi | Topi Magang Ngacir (hadiah), Caping, Beanie, Topi Koki, Helm Proyek Anti Galian, Mahkota |
+| Kacamata | Kacamata Pixel Thug Life (hadiah), Bulat, Hitam Rival, Bintang |
+| Tas | Pink, Oranye, Kucing, Tas Termal Anti Meleleh, Ransel Jet Kardus\* |
 
-Klik barang untuk membeli; klik barang milikmu untuk memakai atau melepasnya. Aksesori langsung terlihat saat mengantar paket. Dompet dan koleksi **tidak hilang** saat memilih Mulai Baru.
+\* Tier **Legend** (eksklusif): bisa dicoba di pratinjau, akan dijual lewat pembelian dalam aplikasi di versi Play Store.
+
+**Hadiah pencapaian** (Story Mode, tampil di kartu hasil): selesaikan Hari 1 → Topi Magang Ngacir; antar paket dengan kondisi 100% → Jeruk Mini Segar; antar paket tanpa tabrakan → Kacamata Pixel Thug Life.
+
+Ketuk item yang belum dimiliki untuk **mencobanya** di pratinjau; koin baru terpakai saat menekan **Beli**. Ketuk item milikmu untuk memakai atau melepasnya. Item langsung terlihat saat mengantar paket. Dompet dan koleksi **tidak hilang** saat memilih Mulai Baru.
 
 ## 9. Akhir Cerita
 
@@ -270,7 +276,7 @@ Setelah lulus, layar rekap (menu utama → **Lanjutkan**) membuka **Shift Malam*
 | --- | --- |
 | **Lanjutkan** | Melanjutkan dari hari terakhir yang belum selesai, diawali ringkasan singkat **Sebelumnya…** (bisa dilewati) |
 | **Mulai Baru** | Memulai dari awal (tekan dua kali; progres lama terhapus) |
-| **Toko Masbro** | Belanja aksesori dengan koin dari dompet |
+| **Masbro Shop** | Kustomisasi kosmetik Masbro dengan koin dari dompet |
 | **Album Cerita** | Menonton ulang cutscene yang sudah pernah diputar. Cerita yang belum terbuka tampil **???**; tetap terbuka walau memilih Mulai Baru |
 | **Pengaturan** | Volume musik, volume efek suara, volume suara NPC, bisukan semua suara, layar penuh (desktop), tips tutorial, bahasa (Indonesia / English, dari menu utama), aksesibilitas |
 | **Keluar** | Menutup game (desktop) |
@@ -280,6 +286,15 @@ Game **otomatis pause** saat tab browser ditinggal, jendela kehilangan fokus, at
 Progres tersimpan **otomatis** setiap kali satu hari selesai. Keluar di tengah hari berarti mengulang hari itu dari awal.
 
 Saat pause: **Lanjut**, **Ulangi Hari**, **Pengaturan**, **Menu Utama**.
+
+### Update
+
+Versi Android dan Windows mengecek update sendiri saat online (menu utama). Bila ada versi baru, kotak pemberitahuan muncul di atas menu:
+
+* **Update konten** (musik, suara, level, perbaikan): tekan **Unduh**. Unduhan berjalan di latar belakang, boleh sambil main. Setelah selesai, update aktif saat game dibuka lagi (Windows: tombol **Mulai Ulang**). Tidak perlu pasang ulang.
+* **Versi aplikasi baru** (perubahan besar): tekan **Unduh** untuk mengambil APK atau zip baru, lalu pasang di atas yang lama tanpa uninstall.
+
+Progres, koin, dan koleksi tetap aman. **Nanti** menyembunyikan pemberitahuan selama sehari. Di **Pengaturan → Update** bisa mematikan cek otomatis, menyalakan unduh otomatis, atau cek manual. Versi browser selalu memakai versi terbaru.
 
 ### Aksesibilitas
 
@@ -293,7 +308,7 @@ Di **Pengaturan → Aksesibilitas**:
 | **Tampilan 3D (beta)** | (Pengaturan → Lainnya; browser, Windows, dan Android) Jalanan digambar dalam 3D dengan kamera menyerong. Aturan main sama persis. Lebih berat, jadi matikan bila HP terasa lambat. Berlaku saat hari dimulai |
 | **Efek cahaya** | Filter warna hangat, sinar matahari, dan sudut layar gelap di jalanan. Matikan bila HP terasa lambat atau gambar kurang jelas |
 
-Masbro memakai **Jeruk Kepala** dan **Kacamata Piksel** sejak awal. Lepas atau ganti di **Toko Masbro** (slot Topi dan Kacamata).
+Masbro memakai **Masbro Santai** dan **Jeruk Kepala** sejak awal. Lepas atau ganti di **Masbro Shop** (tab Kostum dan Jeruk).
 
 ---
 

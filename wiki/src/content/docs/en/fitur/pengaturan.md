@@ -27,6 +27,18 @@ The game **pauses automatically** when you leave the browser tab, the window los
 | **Reduce motion** | Turns off screen shake, the flash and spin on collision, confetti, pop animations, timer pulsing, moving cloud shadows, and sun rays. Screen transitions become simple fades |
 | **Lighting effects** | Warm color filter, sun rays, and darkened screen corners. Turn off if your phone feels slow or the image looks unclear |
 
+## Updates
+
+Android and Windows only. The browser version is always the latest.
+
+| Option | What it does |
+| --- | --- |
+| **Check for updates automatically when online** | The main menu checks for a new version in the background. When offline, it quietly tries again once you're back online |
+| **Download content updates automatically** | Downloads content updates without asking. Off by default so it never uses your data quietly |
+| **Check for updates now** | Manual check |
+
+Content updates (music, voices, levels, fixes) download inside the game and kick in the next time you open it, no reinstall needed. When a new app version is required, the game offers the APK/zip, which installs over the old one without uninstalling. Your progress, coins, and collection stay safe.
+
 ## 3D View (beta)
 
 Under **Settings → More → 3D view (beta, heavier)**, the road is drawn in 3D with an angled camera. The rules, HUD, and controls are exactly the same as the 2D version. The setting takes effect when the next day starts.

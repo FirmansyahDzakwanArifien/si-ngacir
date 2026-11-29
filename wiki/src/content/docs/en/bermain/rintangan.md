@@ -39,7 +39,7 @@ If the package is destroyed **after** passing a checkpoint, you can choose **Con
 
 | Item | Effect |
 | --- | --- |
-| <img class="sprite" src="/img/sprites/item_coin.svg" alt="" /> **Coin** | Goes straight into your wallet (the coin counter in the top bar) for shopping at [Masbro's Shop](/en/fitur/toko/), plus Rp1,000 per coin to your pay as a *Coin bonus* |
+| <img class="sprite" src="/img/sprites/item_coin.svg" alt="" /> **Coin** | Goes straight into your wallet (the coin counter in the top bar) for shopping at the [Masbro Shop](/en/fitur/toko/), plus Rp1,000 per coin to your pay as a *Coin bonus* |
 | <img class="sprite" src="/img/sprites/item_helmet.svg" alt="" /> **Helmet** | A protective bubble: absorbs 1 collision, pothole, or fall into the river without damaging the package ("TENG!") |
 | <img class="sprite" src="/img/sprites/item_shoes.svg" alt="" /> **Shoes** | 40% faster steps for 8 seconds |
 

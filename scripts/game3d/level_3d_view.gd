@@ -45,6 +45,8 @@ var _bubbles := {}
 var _pickup_marker: Node3D
 var _time := 0.0
 var _yaw := 0.0
+## Kacamata 3D tampil bila Masbro memakai kacamata yang tidak tertutup kostum (dihitung sekali).
+var _shades_visible: bool = Cosmetics.visible_by_slot(GameState.equipped_ids()).has(Cosmetics.Slot.GLASSES)
 
 
 func _ready() -> void:
@@ -348,7 +350,7 @@ func _sync_player(delta: float) -> void:
 	_pose.visible = p.modulate.a > 0.5
 	_pose.get_node("Package").visible = p.carrying
 	_pose.get_node("Shield").visible = p.shielded
-	_pose.get_node("Head/Shades").visible = GameState.equipped.has(Cosmetics.Slot.GLASSES)
+	_pose.get_node("Head/Shades").visible = _shades_visible
 
 
 func _sync_vehicles() -> void:

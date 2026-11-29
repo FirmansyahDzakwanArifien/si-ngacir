@@ -35,7 +35,7 @@ var _time_pill: PanelContainer
 var _time_pulse: Tween
 var _package_icons: Array[Control] = []
 var _route: RouteMeter
-## Isi dompet (sama dengan angka di Toko Masbro), bertambah saat koin dipungut.
+## Isi dompet (sama dengan angka di Masbro Shop), bertambah saat koin dipungut.
 var _coin_label: Label
 var _coin_pill: PanelContainer
 ## Skor berjalan khusus Mode Endless.
@@ -475,7 +475,7 @@ func _open_settings() -> void:
 	add_child(settings)
 
 
-func show_result(report: DeliveryReport, next_text: String) -> void:
+func show_result(report: DeliveryReport, next_text: String, rewards: Array[StringName] = []) -> void:
 	var rows: Array[Control] = [
 		StarRow.new(report.stars),
 		_quote(report.comment, report.customer),
@@ -496,10 +496,33 @@ func show_result(report: DeliveryReport, next_text: String) -> void:
 				GameState.rupiah(GameState.total_savings()), GameState.rupiah(GameState.RENT_DUE)],
 				14, Palette.TEXT_SOFT),
 	]
+	for id in rewards:
+		rows.append(_reward_row(id))
 	_open("PAKET SAMPAI!", Palette.TEAL, rows, [
 		[next_text, next_requested.emit],
 		["Ulangi Hari", retry_requested.emit],
 	])
+
+
+## Baris hadiah Masbro Shop: ikon item dan namanya.
+func _reward_row(id: StringName) -> Control:
+	var pill := PanelContainer.new()
+	pill.add_theme_stylebox_override("panel", UiTheme.pill(Palette.YELLOW))
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 8)
+	pill.add_child(row)
+	var icon := TextureRect.new()
+	icon.texture = Cosmetics.icon(id)
+	icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	icon.custom_minimum_size = Vector2(32, 32)
+	row.add_child(icon)
+	var text := _label(tr("Hadiah baru: %s! Pakai di Masbro Shop.") % tr(Cosmetics.item(id)["name"]), 15, Palette.TEXT, false, 600)
+	text.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	text.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(text)
+	return pill
 
 
 ## checkpoint_penalty > 0: tawarkan lanjut dari Pos dengan denda tersebut.

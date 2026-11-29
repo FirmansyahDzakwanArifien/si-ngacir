@@ -6,7 +6,6 @@ Rekap Masa Percobaan,Probation Recap
 Hari %d,Day %d
 Mulai Baru,New Game
 Mulai Hari 1,Start Day 1
-Toko Masbro,Masbro's Shop
 Pengaturan,Settings
 Keluar,Quit
 %d koin,%d coins
@@ -129,7 +128,6 @@ Gudang Ngacir Express,Ngacir Express Warehouse
 POS,CHECKPOINT
 Tekan W / panah atas (atau tap layar) untuk maju. Hindari kendaraan!,Press W / up arrow (or tap the screen) to move forward. Avoid the traffic!
 "Aduh! Tiap tabrakan merusak paket. Kalau ikon paket di kiri atas habis, pengiriman gagal.","Ouch! Every crash damages the package. If the package icons at the top left run out, the delivery fails."
-"Ambil koin! +Rp1.000 untuk upah, dan masuk dompet untuk belanja di Toko Masbro.","Grab coins! +Rp1,000 pay each, and they go to your wallet for Masbro's Shop."
 "Power-up! Helm menahan 1 benturan, sepatu bikin langkah lebih cepat.","Power-up! A helmet blocks 1 hit, shoes make you step faster."
 "Ada lubang di aspal. Terperosok bikin paket rusak, jadi lewati saja.","A pothole ahead. Falling in damages the package, so go around it."
 Sungai! Lompat ke atas rakit dan ikut arusnya. Jangan sampai tercebur.,A river! Hop onto a raft and ride the current. Don't fall in.
@@ -419,3 +417,104 @@ Berikutnya: %s → %s,Next: %s → %s
 (Bonus paket +%d),(Package bonus +%d)
 +%d pts · +%d dtk!,+%d pts · +%ds!
 %s! (+%d bonus),%s! (+%d bonus)
+Masbro Santai,Chill Masbro
+Masbro Abang Bakso,Meatball Vendor Masbro
+Masbro Ojol,Ride-Hailing Masbro
+Masbro CEO Kedai Chill,Kedai Chill CEO Masbro
+Masbro Sultan Balai Kota,City Hall Sultan Masbro
+Jeruk Mini Segar,Fresh Mini Orange
+Jeruk Yuzu Jepang,Japanese Yuzu
+Mahkota Kristal Jeruk,Crystal Orange Crown
+Topi Magang Ngacir,Ngacir Intern Cap
+Helm Proyek Anti Galian,Roadwork Hard Hat
+Kacamata Pixel Thug Life,Pixel Thug Life Shades
+Kacamata Hitam Rival,Rival Shades
+Tas Termal Anti Meleleh,No-Melt Thermal Bag
+Ransel Jet Kardus,Cardboard Jetpack
+"Kaos kasual pemilik Kedai Chill, lengkap dengan tas selempang kurir percobaan.","The Kedai Chill owner's casual tee, with the probation courier's sling bag."
+"Kaos putih, celemek biru, dan handuk kecil di leher. Ting-ting!","White tee, blue apron, and a small towel around the neck. Ting-ting!"
+"Jaket hijau-hitam dan helm berstiker ""Bintang 5 ya Kak"".","Green-and-black jacket and a helmet with a ""5 stars please"" sticker."
+"Setelan jas berdasi merah ala Bos Koko, kacamata bingkai emas, dan koper kulit.","A Bos Koko style suit with a red tie, gold-rimmed glasses, and a leather briefcase."
+Kemeja batik emas-cokelat dengan selempang kehormatan ala Pak Wali Kota.,"Gold-brown batik shirt with an honorary sash, just like the Mayor's."
+"Jeruk segar khas Masbro. Tenang, nggak bakal jatuh.","Masbro's signature fresh orange. Relax, it never falls off."
+Jeruk lokal mungil dengan dua helai daun dan kilau ringan.,A tiny local orange with two leaves and a soft shine.
+Yuzu kuning cerah beraroma segar dengan kilau tipis.,"A bright yellow, fresh-smelling yuzu with a faint shine."
+Miniatur Patung Kristal Jeruk berkilau dengan percikan emas.,A sparkling mini Crystal Orange Statue with golden glints.
+"Topi kanvas kurir Ngacir Express, bordiran ""Trobos Ajalah"".","Ngacir Express courier canvas cap, embroidered ""Trobos Ajalah""."
+"Caping anyaman, adem di bawah terik matahari.",A woven rice hat that keeps you cool in the blazing sun.
+Kupluk rajut hangat untuk shift malam.,A warm knitted beanie for the night shift.
+Topi koki dapur Kedai Chill.,The Kedai Chill kitchen chef hat.
+"Helm kuning dengan lampu senter kecil, terinspirasi galian jalan.","A yellow hard hat with a small headlamp, inspired by the roadworks."
+Mahkota emas untuk kurir paling sultan.,A golden crown for the fanciest courier.
+Kacamata hitam kotak-kotak 8-bit ala poster utama game.,Blocky 8-bit shades straight from the game poster.
+"Kacamata bulat, kelihatan pintar.",Round glasses. Look smart.
+"Kacamata sporty gelap ala Kuro, kurir rival dari CepatKilat.","Dark sporty shades like Kuro's, the rival courier from CepatKilat."
+Kacamata bintang untuk kurir bintang lima.,Star glasses for a five-star courier.
+Tas pinggang pink dengan kancing kuning.,A pink waist bag with a yellow button.
+"Tas pinggang oranye, senada dengan jeruk.",An orange waist bag to match the orange.
+Tas berbentuk kepala kucing jalanan.,A bag shaped like a street cat's head.
+Ransel kotak berinsulasi biru-perak dengan stiker es batu.,An insulated blue-silver box backpack with an ice cube sticker.
+Kardus paket modifikasi dengan dua botol soda sebagai roket hiasan.,A modded parcel box with two soda bottles as decorative rockets.
+Kostum,Outfits
+Jeruk,Oranges
+Free,Free
+Standard,Standard
+Rare,Rare
+Legend,Legend
+Bawaan awal,Starter item
+Selesaikan Hari 1,Finish Day 1
+Antar paket dengan kondisi 100%,Deliver a package in 100% condition
+Antar paket tanpa tabrakan,Deliver a package without any collision
+Milikmu,Owned
+Eksklusif,Exclusive
+Terkunci,Locked
+(Menutupi: %s),(Covers: %s)
+Lepas,Take off
+Cara membuka: %s,How to unlock: %s
+Segera Hadir,Coming Soon
+Item Legend akan tersedia lewat pembelian dalam aplikasi di versi Play Store.,Legend items will be available as in-app purchases in the Play Store version.
+Beli %d koin,Buy for %d coins
+Terkunci. %s untuk membukanya.,Locked. %s to unlock it.
+Item eksklusif. Sementara ini bisa dicoba di pratinjau.,Exclusive item. For now you can try it on in the preview.
+Sedang mencoba %s. Tekan Beli kalau suka.,Trying on %s. Press Buy if you like it.
+%s terbeli dan langsung dipakai!,%s bought and equipped!
+%s dipakai.,%s equipped.
+%s dilepas supaya terlihat.,%s was taken off so it shows.
+MASBRO SHOP,MASBRO SHOP
+Masbro Shop,Masbro Shop
+Semua item kosmetik murni: tidak mengubah kecepatan atau ketahanan paket.,All items are purely cosmetic: they don't change speed or package durability.
+Mencoba,Trying on
+Mengunduh update v%s... %d%%,Downloading update v%s... %d%%
+Update v%s tersedia,Update v%s available
+"Ukuran %s. Langsung dari dalam game, tanpa pasang ulang. Progres dan koin tetap aman.","Size %s. Right inside the game, no reinstall. Your progress and coins stay safe."
+Unduh,Download
+Nanti,Later
+Versi baru v%s tersedia,New version v%s available
+"Unduh lalu pasang APK baru di atas yang lama, tanpa uninstall. Progres dan koin tetap aman.","Download and install the new APK over the old one, no uninstall needed. Your progress and coins stay safe."
+Unduh versi baru dari halaman rilis. Progres dan koin tetap aman.,Download the new version from the release page. Your progress and coins stay safe.
+Mengunduh update v%s...,Downloading update v%s...
+Boleh sambil main. Unduhan berjalan di latar belakang.,Feel free to keep playing. It downloads in the background.
+Batal,Cancel
+Update v%s siap!,Update v%s is ready!
+Mulai ulang game untuk memakainya.,Restart the game to use it.
+Mulai Ulang,Restart
+Tutup game lalu buka lagi untuk memakainya. Progres dan koin tetap aman.,Close the game and open it again to use it. Your progress and coins stay safe.
+Oke,OK
+Update v%s belum terpasang,Update v%s not installed yet
+Coba Lagi,Try Again
+Versi %s,Version %s
+ (update konten terpasang), (content update installed)
+Mengecek...,Checking...
+Versi terbaru sudah terpasang,You have the latest version
+"Update ditemukan, lihat menu utama","Update found, see the main menu"
+Cek update otomatis saat online,Check for updates automatically when online
+Unduh update konten otomatis (hemat kuota: matikan),Download content updates automatically (turn off to save data)
+Cek update sekarang,Check for updates now
+Update,Updates
+Hadiah baru: %s! Pakai di Masbro Shop.,New reward: %s! Wear it in the Masbro Shop.
+Unduhan gagal dimulai.,The download couldn't start.
+Unduhan gagal. Cek koneksi internet lalu coba lagi.,Download failed. Check your internet connection and try again.
+File update tidak lengkap. Coba lagi.,The update file is incomplete. Try again.
+File update rusak. Coba lagi.,The update file is corrupted. Try again.
+Tidak bisa menyimpan update.,Couldn't save the update.
+"Ambil koin! +Rp1.000 untuk upah, dan masuk dompet untuk belanja di Masbro Shop.","Grab coins! +Rp1,000 to your wage, and they go to your wallet for the Masbro Shop."

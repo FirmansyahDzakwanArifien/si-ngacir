@@ -46,7 +46,7 @@ One press = one step. Hold a direction key for a moment to keep stepping.
 | --- | --- |
 | **Continue** | Resumes from the last unfinished day, starting with a short **Previously…** recap |
 | **New Game** | Starts from the beginning. Press it twice, since your old progress is erased |
-| **Masbro's Shop** | Buy accessories with coins. See [Masbro's Shop](/en/fitur/toko/) |
+| **Masbro Shop** | Cosmetic customization for Masbro with coins. See [Masbro Shop](/en/fitur/toko/) |
 | **Story Album** | Rewatch cutscenes. See [Cutscenes & Album](/en/fitur/album/) |
 | **Settings** | Volume, language, fullscreen, tutorial tips, accessibility. See [Settings](/en/fitur/pengaturan/) |
 | **Quit** | Closes the game (desktop) |

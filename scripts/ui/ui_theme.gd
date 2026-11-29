@@ -109,6 +109,15 @@ static func make_accent(button: Button) -> void:
 	button.custom_minimum_size.y = maxf(button.custom_minimum_size.y, 46.0)
 
 
+## Kembalikan tombol ke gaya bawaan tema (membatalkan make_primary / make_accent).
+static func reset_button(button: Button) -> void:
+	for state in ["normal", "hover", "pressed"]:
+		button.remove_theme_stylebox_override(state)
+	for state in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color", "font_hover_pressed_color"]:
+		button.remove_theme_color_override(state)
+	button.remove_theme_font_size_override("font_size")
+
+
 ## Kartu krem ber-outline dengan bayangan lembut, untuk panel dan dialog.
 static func card(fill := Palette.CREAM, border := Palette.OUTLINE) -> StyleBoxFlat:
 	var box := StyleBoxFlat.new()

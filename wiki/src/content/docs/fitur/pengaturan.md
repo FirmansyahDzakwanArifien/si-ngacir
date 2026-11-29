@@ -27,6 +27,18 @@ Game **otomatis pause** saat tab browser ditinggal, jendela kehilangan fokus, at
 | **Kurangi efek gerak** | Mematikan goyangan layar, kilat dan putaran saat tertabrak, konfeti, animasi pop, denyut timer, gerak bayangan awan, dan sinar matahari. Transisi layar menjadi pudar biasa |
 | **Efek cahaya** | Filter warna hangat, sinar matahari, dan sudut layar gelap. Matikan bila HP terasa lambat atau gambar kurang jelas |
 
+## Update
+
+Khusus Android dan Windows. Versi browser selalu memakai versi terbaru.
+
+| Opsi | Fungsi |
+| --- | --- |
+| **Cek update otomatis saat online** | Menu utama mengecek versi baru di latar belakang. Bila offline, dicoba lagi diam-diam saat kembali online |
+| **Unduh update konten otomatis** | Langsung mengunduh update konten tanpa bertanya. Bawaannya mati supaya kuota tidak terpakai diam-diam |
+| **Cek update sekarang** | Cek manual |
+
+Update konten (musik, suara, level, perbaikan) diunduh dari dalam game dan aktif saat game dibuka lagi, tanpa pasang ulang. Bila butuh aplikasi baru, game mengajak mengunduh APK/zip yang dipasang menimpa versi lama tanpa uninstall. Progres, koin, dan koleksi tetap aman.
+
 ## Tampilan 3D (beta)
 
 Di **Pengaturan → Lainnya → Tampilan 3D (beta, lebih berat)**, jalanan digambar dalam 3D dengan kamera menyerong. Aturan main, HUD, dan kontrol sama persis dengan versi 2D. Pengaturan berlaku saat hari berikutnya dimulai.

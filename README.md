@@ -37,7 +37,8 @@ Game arcade 2D tentang Masbro, capybara pemilik Kedai Chill yang harus melunasi 
 * [x] Pos (checkpoint): lanjut dari Pos dengan denda bila paket hancur
 * [x] NPC pelanggan dengan balon ucapan dan reaksi (sapaan diatur di `customer_greeting`)
 * [x] NPC jalanan: pengemudi berklakson, pejalan kaki, pedagang bakso, Kuro (kurir rival CepatKilat Corp)
-* [x] Toko Masbro: dompet koin permanen, aksesori topi/kacamata/tas (`scripts/data/cosmetics.gd`)
+* [x] Masbro Shop (GDD bagian 12): 5 slot kosmetik (kostum, jeruk, topi, kacamata, tas), tier Free/Standard/Rare/Legend, hadiah pencapaian, coba sebelum beli (`scripts/data/cosmetics.gd`)
+* [x] Update dari dalam game (Android & Windows): paket konten `.pck` tanpa pasang ulang, atau ajakan unduh aplikasi baru (`scripts/autoload/updater.gd`)
 * [x] Bahasa Indonesia & Inggris (`translations/strings.csv`, pilih di Pengaturan menu utama)
 * [x] Lokasi berbeda tiap hari: perumahan, pasar, sekolah, pusat kota, kawasan bisnis (`resources/cities/`)
 * [x] Tips tutorial kontekstual (teks di `scripts/game/tutorial_tips.gd`), Hari 2 selalu ada sungai
@@ -118,7 +119,7 @@ Pakai format **`.wav`**. Musik dikompres QOA saat import (`compress/mode=2` di f
 
 | Nama | Kapan diputar |
 | --- | --- |
-| `music/menu` | Menu utama, Toko Masbro, Album Cerita, dan cutscene santai |
+| `music/menu` | Menu utama, Masbro Shop, Album Cerita, dan cutscene santai |
 | `music/gameplay_ceria` | Selama hari pengiriman siang (Hari 1–3). Bila file ini tidak ada, game memakai `music/gameplay` |
 | `music/gameplay_malam` | Selama pengiriman hujan/malam (Hari 4–5) dan cutscene malam di Kedai Chill (`kedai_night`) |
 | `music/ending` | Layar Rekap / Ending dan adegan perayaan di `ending_success` |
@@ -306,6 +307,17 @@ base64 -w0 singacir.keystore > keystore.txt   # Windows PowerShell: [Convert]::T
 ```
 
 Isi di GitHub → Settings → Secrets and variables → Actions: `ANDROID_KEYSTORE_BASE64` = isi `keystore.txt`, `ANDROID_KEYSTORE_PASSWORD` = password keystore, `ANDROID_KEY_ALIAS` = `singacir`. **Simpan file keystore dan password-nya baik-baik**: kalau hilang, update APK berikutnya tidak bisa menimpa versi lama.
+
+### Update dari dalam game
+
+Setiap tag rilis juga mengunggah `SiNgacir-android.pck`, `SiNgacir-windows.pck`, dan `update.json`. Game Android/Windows membaca `releases/latest/download/update.json` saat menu utama dibuka (butuh repo **public**):
+
+| Jenis | Kapan | Yang terjadi di game |
+| --- | --- | --- |
+| **Konten** | Sidik `COMPAT` sama dengan aplikasi terpasang | Pemain menekan Unduh, paket `.pck` disimpan di `user://update/` dan dipakai saat game dibuka lagi |
+| **Aplikasi** | Sidik berbeda | Pemain diajak mengunduh APK/zip baru (dipasang menimpa, tanpa uninstall) |
+
+Sidik `COMPAT` dihitung `.github/godot/stamp_build.py` dari versi Godot, `project.godot` dan `export_presets.cfg` (tanpa baris versi), `default_bus_layout.tres`, `scripts/autoload/updater.gd`, serta daftar `class_name`. Jadi perubahan musik, suara, scene, script biasa, dan terjemahan cukup lewat update konten; menambah `class_name`, autoload, izin Android, atau mengganti versi Godot butuh aplikasi baru. Paket diverifikasi SHA-256, dan bila game gagal sampai menu 3 kali berturut-turut setelah paket dipasang, paket dibuang otomatis (kembali ke versi bawaan). `scripts/autoload/build_info.gd` sengaja kosong di repo; build lokal dan web tidak memakai fitur ini.
 
 ## Wiki
 
