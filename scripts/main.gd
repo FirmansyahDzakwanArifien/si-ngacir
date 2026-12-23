@@ -81,6 +81,9 @@ func _ready() -> void:
 	inside.add_child(first)
 	var endless := _button("Mode Endless", GameState.start_endless)
 	UiTheme.make_accent(endless)
+	if not GameState.endless_unlocked:
+		endless.text = "Endless: tamatkan Hari 5"
+		endless.disabled = true
 	inside.add_child(endless)
 	secondary.append(_button("Masbro Shop", Transition.change_scene.bind(GameState.SHOP_SCENE)))
 	secondary.append(_button("Pengaturan", _on_settings_pressed))
