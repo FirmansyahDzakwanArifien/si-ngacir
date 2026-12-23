@@ -38,6 +38,7 @@ export default defineConfig({
 						{ slug: 'bermain/hari', label: 'Lima Hari', translations: { en: 'The Five Days' } },
 						{ slug: 'bermain/rintangan', label: 'Rintangan & Item', translations: { en: 'Hazards & Items' } },
 						{ slug: 'bermain/tips', label: 'Tips & Masalah Umum', translations: { en: 'Tips & Troubleshooting' } },
+						{ slug: 'bermain/lapor-bug', label: 'Lapor Bug', translations: { en: 'Report a Bug' } },
 					],
 				},
 				{

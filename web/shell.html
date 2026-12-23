@@ -42,7 +42,8 @@ body { color: #3d2c2e; background: #1b1c2a; overflow: hidden; touch-action: none
 #road::after { content: ""; position: absolute; left: 0; right: 0; top: 28px; height: 5px;
   background: repeating-linear-gradient(90deg, #fff4dc 0 34px, transparent 34px 70px); animation: lane 1s linear infinite; }
 @keyframes lane { to { background-position: -70px 0; } }
-#notice { display: none; max-width: 86vw; background: #fff4dc; border: 4px solid #3d2c2e; border-radius: 18px; padding: 12px 18px; margin-top: 16px; text-align: center; }
+#reload { margin-top: 10px; font: inherit; font-weight: 700; padding: 8px 20px; border: 3px solid #3d2c2e; border-radius: 14px; background: #ffd166; color: #3d2c2e; cursor: pointer; }
+#notice { position: relative; z-index: 1; display: none; max-width: 86vw; background: #fff4dc; border: 4px solid #3d2c2e; border-radius: 18px; padding: 12px 18px; margin-top: 16px; text-align: center; }
 @media (prefers-reduced-motion: reduce) { .cloud, #runner, #road::after, #fill.busy { animation: none; } }
 </style>
 $GODOT_HEAD_INCLUDE
@@ -96,7 +97,26 @@ const engine = new Engine(GODOT_CONFIG);
   showTip();
   const tipTimer = setInterval(showTip, 3500);
 
+  // Unduhan bisa macet di jaringan lambat: bila persen tidak bergerak 20 detik, tawarkan muat ulang.
+  const STALL_MS = 20000;
+  let stallTimer = 0;
+  let lastBytes = -1;
+  function watchStall() {
+    clearTimeout(stallTimer);
+    notice.style.display = "none";
+    stallTimer = setTimeout(function () {
+      notice.textContent = english ? "The download seems stuck. Check your connection, then reload." : "Unduhan sepertinya macet. Cek koneksi, lalu muat ulang.";
+      const button = document.createElement("button");
+      button.id = "reload";
+      button.textContent = english ? "Reload" : "Muat ulang";
+      button.onclick = () => location.reload();
+      notice.append(document.createElement("br"), button);
+      notice.style.display = "block";
+    }, STALL_MS);
+  }
+
   function fail(err) {
+    clearTimeout(stallTimer);
     clearInterval(tipTimer);
     notice.style.display = "block";
     notice.textContent = (english ? "Failed to start the game: " : "Game gagal dimuat: ") + (err && err.message ? err.message : err);
@@ -108,8 +128,19 @@ const engine = new Engine(GODOT_CONFIG);
     fail((english ? "Your browser is missing: " : "Browser belum mendukung: ") + missing.join(", "));
     return;
   }
+  watchStall();
   engine.startGame({
     onProgress: function (current, total) {
+      // onProgress dipanggil tiap frame: hanya byte yang bertambah yang dihitung sebagai kemajuan.
+      if (current !== lastBytes) {
+        lastBytes = current;
+        if (total > 0 && current >= total) {
+          clearTimeout(stallTimer);
+          notice.style.display = "none";
+        } else {
+          watchStall();
+        }
+      }
       if (current > 0 && total > 0) {
         const p = Math.min(100, Math.round(current / total * 100));
         fill.classList.remove("busy");
@@ -121,6 +152,7 @@ const engine = new Engine(GODOT_CONFIG);
       }
     },
   }).then(() => {
+    clearTimeout(stallTimer);
     clearInterval(tipTimer);
     status.classList.add("hidden");
     setTimeout(() => status.remove(), 500);
