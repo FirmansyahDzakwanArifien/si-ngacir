@@ -17,19 +17,22 @@ description: What's done and what's in progress or planned for Si Ngacir.
 - [x] 3D View (beta)
 - [x] Final script from the Story Writer team: the Kedai Chill story (v0.15)
 - [x] NPC voices when Masbro gets close, and a mute key
+- [x] Endless Mode (Overtime Shift), Voice Artist recordings, new music and sound effects (v0.16)
+- [x] APK updates without uninstalling the old version (v0.16)
+- [x] Masbro Shop per GDD section 12 and in-game updates (v0.17)
 
 ## In progress
 
 - [ ] 3D View fixes for some browsers
 - [ ] 3D View testing on Android phones
-- [ ] APK updates without uninstalling the old version
 
 ## Next ideas
 
 - [ ] A pointer to the pickup stall when it's off-screen
-- [ ] An *Endless Mode* with random routes, a global leaderboard, and absurd packages (durian, helium balloons, ostrich eggs) from the Story Writer document
+- [ ] A global leaderboard and absurd packages (durian, helium balloons, ostrich eggs) from the Story Writer document
+- [ ] Cosmetic IAP, coin top-up packs, and optional rewarded ads (GDD section 12) for a Play Store release
 - [ ] 3D models and Masbro animations from the 3D team
 - [ ] Cutscenes and shop in 3D
-- [ ] Final illustrations, music, and sound effects from the Illustrator & Audio team
+- [ ] Final illustrations and audio from the Illustrator & Audio team
 
 This roadmap may change based on playtest results and team decisions.
