@@ -5,6 +5,15 @@ description: The tale of Masbro, the capybara who owns Kedai Chill and must pay 
 
 > Masbro, the most laid-back capybara in town, has five days to pay the overdue rent on Kedai Chill. The only job that pays daily is a probationary courier position at Ngacir Express. But time pressure, traffic, hazards, and the risk of damaging packages can cut his pay and threaten his beloved stall.
 
+## The letter that started it all
+
+<div class="letter">
+<p class="letter-title">Final Warning Letter (SP3)</p>
+<p>To Masbro, owner of Kedai Chill. Overdue rent:</p>
+<p class="letter-amount">Rp350,000</p>
+<p>Pay within 5 days or the stall gets cleared out.</p>
+</div>
+
 ## The world
 
 **Ngacir City** is a crowded, noisy animal metropolis where everyone is in a hurry. Everyone speeds, everyone chases ratings.
@@ -28,6 +37,10 @@ In the middle of it sits **Kedai Chill**, Masbro's drink stall and warm pool, wh
 **Until finally**, if all goes well, Masbro delivers the Crystal Orange Statue on the fifth day, is officially hired as a permanent courier, and the rent on Kedai Chill is paid.
 
 The fate of Masbro and Kedai Chill is in your hands.
+
+## The package is his life
+
+Masbro makes a courier because of who he is: chill and calm in any situation. On the road he has no lives to lose. What's at stake is what's in the box: pick it up at the sender's stall, cross the city, and hand it over as intact as possible. Collisions lower the package condition, the customer rates you in stars, and those stars help decide whether Kedai Chill survives.
 
 ## Core conflict: speed or chill?
 
@@ -55,6 +68,8 @@ After Day 5, your total savings are compared with the overdue rent of **Rp350,00
 
 After passing, the recap screen (main menu → **Continue**) opens the **Night Shift**: **Play Again** for every day. Kedai Chill still has running costs, so you can keep collecting coins without starting a New Game.
 
+Finishing Day 5 also unlocks **Endless Mode (Overtime Shift)**: a road that never ends, orders with no break, and a high score saved on your device.
+
 :::note[Adapted from the Story Writer script]
-This story is adapted from the Story Writer team's document (October 2026). The original describes a scooter racing game, so some parts were adjusted to fit a road-crossing game: Masbro became an on-foot courier, and "ngacir" (to dash off) lives on in the shoes power-up and Pak Buldog's panic mode. An endless mode with random routes, a leaderboard, and absurd packages are still future plans.
+This story is adapted from the Story Writer team's document (October 2026). The original describes a scooter racing game, so some parts were adjusted to fit a road-crossing game: Masbro became an on-foot courier, and "ngacir" (to dash off) lives on in the shoes power-up and Pak Buldog's panic mode. The endless mode shipped as the Overtime Shift; a global leaderboard and absurd packages are still plans.
 :::

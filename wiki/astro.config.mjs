@@ -18,8 +18,22 @@ export default defineConfig({
 			social: [
 				{ icon: 'external', label: 'Main di itch.io', href: 'https://cyphera-game.itch.io/si-ngacir' },
 			],
-			customCss: ['./src/styles/custom.css'],
+			customCss: [
+				'@fontsource/archivo-black',
+				'@fontsource/courier-prime/400.css',
+				'@fontsource/courier-prime/700.css',
+				'@fontsource/kalam',
+				'./src/styles/custom.css',
+			],
 			lastUpdated: true,
+			// Tema kardus dirancang untuk mode terang; pilihan pembaca tetap dihormati.
+			head: [
+				{
+					tag: 'script',
+					content:
+						"if (!localStorage.getItem('starlight-theme')) { localStorage.setItem('starlight-theme', 'light'); document.documentElement.dataset.theme = 'light'; }",
+				},
+			],
 			sidebar: [
 				{
 					label: 'Tentang Game',

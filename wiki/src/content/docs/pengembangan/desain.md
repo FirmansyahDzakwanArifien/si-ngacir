@@ -3,7 +3,7 @@ title: Desain Game
 description: Ringkasan Game Design Document Si Ngacir. Konsep, keunikan, core loop, sistem paket, rating, dan desain level.
 ---
 
-Halaman ini merangkum **Game Design Document (GDD)** Si Ngacir yang disusun Varmintz KW Studio.
+Halaman ini merangkum **Game Design Document (GDD)** Si Ngacir yang disusun Varmintz KW Studio (27 September 2026, revisi 21 November 2026).
 
 ## Ringkasan
 
@@ -77,15 +77,27 @@ Setelah sampai, pemain tidak sekadar melihat tulisan *LEVEL COMPLETED*, tetapi m
 
 ## Desain level
 
-| Level | Nama | Paket | Fokus |
-| --- | --- | --- | --- |
-| 1 | Introduction | Gorengan Hangat | Mengenalkan gerak, menyeberang, tabrakan, dan pengantaran; pelanggan tidak sabaran |
-| 2 | Heavy Delivery | Kue Ultah & Akuarium Cupang | Menyesuaikan timing dengan langkah yang lebih lambat |
-| 3 | Time Pressure | Es Krim | ETA paling ketat di gang penuh galian |
-| 4 | Traffic Challenge | Laptop VIP | Kendaraan lebih banyak dan cepat di tengah badai, rintangan dikombinasikan |
-| 5 | Final Delivery | Patung Kristal Jeruk | Menggabungkan gerak, timing, menghindar, manajemen paket, dan pemilihan rute |
+Kesulitan naik bertahap lewat rintangan **dan** sifat paket. Paket contoh di GDD diganti mengikuti naskah cerita Kedai Chill dari tim Writer Story; peran tiap level tetap.
 
-Paket dan judul hari mengikuti naskah cerita Kedai Chill dari tim Writer Story (lihat [Lima Hari](/bermain/hari/)).
+| Level | Fokus di GDD | Paket contoh GDD | Paket di game |
+| --- | --- | --- | --- |
+| 1 | Introduction: gerak, menyeberang, tabrakan, antar | Bantal | Gorengan Hangat |
+| 2 | Heavy Delivery: langkah lebih lambat | Galon Air | Kue Ultah & Akuarium Cupang |
+| 3 | Fragile Delivery: paket mudah rusak | Telur | Es Krim (ETA paling ketat) |
+| 4 | Traffic Challenge: lebih banyak dan cepat | Barang sensitif | Laptop VIP di tengah badai |
+| 5 | Final Delivery: semua mekanik digabung | Paket final | Patung Kristal Jeruk |
+
+## Monetisasi & ekonomi (GDD bagian 12)
+
+Model *Free-to-Play* yang tidak mengganggu: semua item berbayar kosmetik murni, tanpa gacha, tanpa iklan paksa, dan cerita bisa ditamatkan tanpa membeli apa pun.
+
+| Bagian GDD | Status di game |
+| --- | --- |
+| Ngacir Reward System: koin dan penghargaan dari performa | Koin dari jalan, antaran, dan Shift Malam; item hadiah dari pencapaian |
+| Masbro Shop: item Free, Standard, Rare | Sudah ada ([Masbro Shop](/fitur/toko/)) |
+| Cosmetic IAP item Legend | Bisa dicoba, belum dijual |
+| Paket top-up koin | Belum ada |
+| Iklan berhadiah opsional: *Second Chance* atau koin ganda | Belum ada |
 
 ## Audio & visual
 

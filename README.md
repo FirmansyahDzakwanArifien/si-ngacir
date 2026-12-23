@@ -337,9 +337,16 @@ npm run dev      # pratinjau di http://localhost:4321
 npm run build    # hasil di wiki/dist
 ```
 
-Setiap merge ke `main` otomatis tayang; Pull Request ke `dev` mendapat link pratinjau dari Cloudflare. `wiki/.gdignore` membuat Godot mengabaikan folder ini, dan perubahan yang hanya menyentuh `wiki/` tidak memicu build game.
+`wiki/.gdignore` membuat Godot mengabaikan folder ini, dan perubahan yang hanya menyentuh `wiki/` tidak memicu build game.
 
-Pengaturan proyek Cloudflare Pages: *Framework preset* Astro, *Root directory* `wiki`, *Build command* `npm run build`, *Build output* `dist`, *Production branch* `main`, *Build watch paths* include `wiki/*`. Custom domain: `wiki-si-ngacir.cyphera.my.id`.
+Proyek Cloudflare Pages `si-ngacir` (domain `wiki-si-ngacir.cyphera.my.id`) memakai **`dev` sebagai production branch**. Build otomatis dari Git saat ini tidak menghasilkan deployment, jadi terbitkan manual setelah merge:
+
+```bash
+cd wiki
+npm run build
+npx wrangler login   # sekali, bila sesi kedaluwarsa
+npx wrangler pages deploy dist --project-name si-ngacir --branch dev
+```
 
 Saat menambah fitur game, perbarui juga halaman wiki yang terkait (minimal **Riwayat Versi**).
 

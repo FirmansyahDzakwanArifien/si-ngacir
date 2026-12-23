@@ -80,3 +80,11 @@ Nana dan Pak Wali Kota punya komentar sendiri, dan bila paket hancur Bos Koko ik
 
 - **Berhasil:** sampai di rumah pelanggan sebelum paket hancur. Alurnya: Delivery Complete → Rating → Upah → hari berikutnya.
 - **Gagal:** paket hancur. Pilih **Ulangi Hari**, kembali ke menu, atau **Lanjut dari Pos** bila sudah melewati Pos (lihat [Rintangan & Item](/bermain/rintangan/#pos-checkpoint)).
+
+## Mode Endless (Shift Lembur)
+
+Terbuka setelah Hari 5 selesai. Jalannya terus menyambung ke atas dan order datang tanpa jeda: ambil paket di kios, antar, lalu lanjut.
+
+- Tiap paket yang sampai menambah waktu ETA.
+- Makin jauh makin ramai: sungai, Kuro, Pak Buldog, dan hujan muncul bertahap.
+- Yang dikejar adalah rekor skor dan jumlah antaran, plus koin streak. Rekor tersimpan di perangkat.

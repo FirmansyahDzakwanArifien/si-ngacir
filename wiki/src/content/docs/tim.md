@@ -38,5 +38,6 @@ description: Varmintz KW Studio, tim di balik Si Ngacir, beserta peran setiap an
 | Aset | Pembuat | Lisensi |
 | --- | --- | --- |
 | Font Fredoka | The Fredoka Project Authors | [SIL Open Font License 1.1](/fonts/OFL.txt) |
+| Font Archivo Black, Courier Prime, Kalam | Pembuat masing-masing font | SIL Open Font License 1.1 |
 | Godot Engine | Juan Linietsky, Ariel Manzur, dan kontributor | MIT |
 | *Varmintz Deluxe* (inspirasi) | GameHouse | — |

@@ -80,3 +80,11 @@ Nana and Mr. Mayor have their own comments, and if the package is destroyed, Bos
 
 - **Success:** reach the customer's house before the package is destroyed. The flow: Delivery Complete → Rating → Pay → next day.
 - **Failure:** the package is destroyed. Choose **Retry Day**, return to the menu, or **Continue from Checkpoint** if you've passed one (see [Hazards & Items](/en/bermain/rintangan/#checkpoints)).
+
+## Endless Mode (Overtime Shift)
+
+Unlocks after finishing Day 5. The road keeps going and orders arrive with no break: pick up, deliver, keep moving.
+
+- Every delivered package adds ETA time.
+- The further you go, the busier it gets: rivers, Kuro, Pak Buldog, and rain show up over time.
+- You're chasing a high score and delivery count, plus streak coins. Records are saved on your device.

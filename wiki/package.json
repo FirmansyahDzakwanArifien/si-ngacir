@@ -10,6 +10,9 @@
   },
   "dependencies": {
     "@astrojs/starlight": "^0.42.6",
+    "@fontsource/archivo-black": "^5.3.1",
+    "@fontsource/courier-prime": "^5.3.1",
+    "@fontsource/kalam": "^5.3.1",
     "astro": "^7.3.8",
     "sharp": "^0.35.5"
   }
