@@ -31,4 +31,4 @@ description: Tips bertahan di jalan raya Kota Ngacir dan solusi untuk masalah ya
 | Ingin mengulang dari awal | Menu utama → **Mulai Baru** (tekan dua kali) |
 | Tampilan terlalu kecil atau besar | Game menyesuaikan diri dengan bentuk layar. Di HP, putar ke posisi tegak untuk melihat lebih banyak jalan |
 
-Menemukan bug? Laporkan lewat kolom komentar di [halaman itch.io](https://cyphera-game.itch.io/si-ngacir), sertakan perangkat, browser, dan versi game.
+Menemukan bug? Lihat cara melaporkannya di [Lapor Bug](/bermain/lapor-bug/).

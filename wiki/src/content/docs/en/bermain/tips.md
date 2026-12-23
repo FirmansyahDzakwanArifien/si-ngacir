@@ -31,4 +31,4 @@ description: Tips for surviving the roads of Ngacir City and fixes for common pr
 | Want to start over | Main menu → **New Game** (press twice) |
 | The display is too small or too large | The game adapts to your screen shape. On a phone, rotate to portrait to see more of the road |
 
-Found a bug? Report it in the comments on the [itch.io page](https://cyphera-game.itch.io/si-ngacir), including your device, browser, and game version.
+Found a bug? See [Report a Bug](/en/bermain/lapor-bug/).
