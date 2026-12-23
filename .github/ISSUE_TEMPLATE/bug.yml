@@ -1,0 +1,49 @@
+name: Lapor bug / Report a bug
+description: Sesuatu di game tidak berjalan semestinya (Indonesia atau English boleh).
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: kejadian
+    attributes:
+      label: Apa yang terjadi? / What happened?
+      description: Ceritakan singkat, dan apa yang seharusnya terjadi.
+      placeholder: Loading berhenti di 52% dan baru jalan setelah halaman dimuat ulang.
+    validations:
+      required: true
+  - type: textarea
+    id: langkah
+    attributes:
+      label: Cara memunculkannya / Steps to reproduce
+      placeholder: |
+        1. Buka game di itch.io
+        2. ...
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Main di mana? / Platform
+      options:
+        - Web (itch.io) di HP
+        - Web (itch.io) di laptop/PC
+        - Android (APK)
+        - Windows (.exe)
+    validations:
+      required: true
+  - type: input
+    id: versi
+    attributes:
+      label: Versi game / Game version
+      description: Tertulis di pojok kanan atas menu utama.
+      placeholder: v0.17.0
+    validations:
+      required: true
+  - type: input
+    id: perangkat
+    attributes:
+      label: Perangkat dan browser / Device and browser
+      placeholder: Redmi Note 12, Chrome
+  - type: textarea
+    id: lampiran
+    attributes:
+      label: Screenshot atau video (opsional)
+      description: Seret file ke kotak ini. Jangan sertakan data pribadi.

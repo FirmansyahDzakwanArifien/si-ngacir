@@ -5,6 +5,12 @@ description: Si Ngacir's change notes, from the first playable version to the la
 
 All versions can be downloaded on [itch.io](https://cyphera-game.itch.io/si-ngacir).
 
+## v0.17.1 — December 23, 2026
+
+- **Endless Mode is locked** until Day 5 is finished. Players who already finished Day 5 keep access.
+- **Web version:** if the download stalls for 20 seconds while loading, a **Reload** button appears.
+- A [Report a Bug](/en/bermain/lapor-bug/) page and a GitHub bug form.
+
 ## v0.17.0 — November 29, 2026
 
 - **Masbro Shop** (GDD section 12): 5 customization slots (Outfit, Head Orange, Hat, Glasses, Bag), **Free / Standard / Rare / Legend** tiers, and 12 new items: Chill Masbro, Meatball Vendor, Ride-Hailing, Kedai Chill CEO, City Hall Sultan, Fresh Mini Orange, Japanese Yuzu, Crystal Orange Crown, Ngacir Intern Cap, Roadwork Hard Hat, No-Melt Thermal Bag, and Cardboard Jetpack.

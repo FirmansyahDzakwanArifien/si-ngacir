@@ -63,6 +63,8 @@ var is_replay := false
 var wages := {}
 ## true setelah Hari 5 selesai; "Lanjutkan" langsung membuka layar rekap.
 var probation_done := false
+## Mode Endless terbuka setelah Hari 5 pernah diselesaikan (tidak terkunci lagi oleh Mulai Baru).
+var endless_unlocked := false
 ## Koin di dompet (dibelanjakan di toko).
 var wallet := 0
 ## Id aksesori yang sudah dibeli.
@@ -103,6 +105,9 @@ func _ready() -> void:
 	UiTheme.apply(get_tree().root)
 	load_game()
 	load_profile()
+	# Pemain yang sudah menamatkan Hari 5 sebelum ada kunci tetap bisa masuk Endless.
+	if probation_done:
+		unlock_endless()
 	_give_starter()
 
 
@@ -192,6 +197,14 @@ func finish_probation() -> void:
 		return
 	probation_done = true
 	save_game()
+	unlock_endless()
+
+
+func unlock_endless() -> void:
+	if endless_unlocked:
+		return
+	endless_unlocked = true
+	save_profile()
 
 
 func replay_day(index: int) -> void:
@@ -402,6 +415,7 @@ func save_profile() -> void:
 	config.set_value("profile", "seen_stories", seen_stories)
 	config.set_value("profile", "story_auto", story_auto)
 	config.set_value("profile", "starters_given", starters_given)
+	config.set_value("profile", "endless_unlocked", endless_unlocked)
 	config.set_value("profile", "endless_best_score", endless_best_score)
 	config.set_value("profile", "endless_best_orders", endless_best_orders)
 	config.save(PROFILE_PATH)
@@ -419,6 +433,7 @@ func load_profile() -> void:
 	seen_stories.assign(config.get_value("profile", "seen_stories", []))
 	story_auto = config.get_value("profile", "story_auto", false)
 	starters_given.assign(config.get_value("profile", "starters_given", []))
+	endless_unlocked = config.get_value("profile", "endless_unlocked", false)
 	endless_best_score = int(config.get_value("profile", "endless_best_score", 0))
 	endless_best_orders = int(config.get_value("profile", "endless_best_orders", 0))
 	# Profil lama (sebelum jeruk) hanya mencatat kacamata bawaan sebagai bool.
@@ -450,6 +465,7 @@ func reset_profile() -> void:
 	seen_stories.clear()
 	story_auto = false
 	starters_given.clear()
+	endless_unlocked = false
 	endless_best_score = 0
 	endless_best_orders = 0
 	if FileAccess.file_exists(PROFILE_PATH):
