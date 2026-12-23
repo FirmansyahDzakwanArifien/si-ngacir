@@ -38,5 +38,6 @@ description: Varmintz KW Studio, the team behind Si Ngacir, and each member's ro
 | Asset | Author | License |
 | --- | --- | --- |
 | Fredoka font | The Fredoka Project Authors | [SIL Open Font License 1.1](/fonts/OFL.txt) |
+| Archivo Black, Courier Prime, Kalam fonts | Their respective authors | SIL Open Font License 1.1 |
 | Godot Engine | Juan Linietsky, Ariel Manzur, and contributors | MIT |
 | *Varmintz Deluxe* (inspiration) | GameHouse | — |

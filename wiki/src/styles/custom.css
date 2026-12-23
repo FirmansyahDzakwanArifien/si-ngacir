@@ -1,21 +1,213 @@
-/* Warna Si Ngacir: oranye kurir dan hijau median. */
-:root {
-	--sl-color-accent-low: #3d2410;
-	--sl-color-accent: #e07a2f;
-	--sl-color-accent-high: #ffd3ad;
-	--sl-font: 'Fredoka', system-ui, sans-serif;
-}
-:root[data-theme='light'] {
-	--sl-color-accent-low: #ffe2c8;
-	--sl-color-accent: #c45f12;
-	--sl-color-accent-high: #5a2c06;
-}
+/* Tema "meja kardus" Si Ngacir, mengikuti desain presentasi UAS:
+   kardus, label resi, selotip, stempel merah, struk, dan stiker tokoh. */
 @font-face {
 	font-family: 'Fredoka';
 	src: url('/fonts/Fredoka.ttf') format('truetype');
 	font-weight: 300 700;
 	font-display: swap;
 }
+
+/* Gelap (gudang malam): kertas cokelat tua di atas kardus redup. */
+:root {
+	--sl-font: 'Fredoka', system-ui, sans-serif;
+	--sl-font-system-mono: 'Courier Prime', 'Courier New', monospace;
+	--ngx-head: 'Archivo Black', 'Arial Black', sans-serif;
+	--ngx-hand: 'Kalam', 'Ink Free', cursive;
+	--ngx-mono: 'Courier Prime', 'Courier New', monospace;
+	--ngx-paper: #262019;
+	--ngx-ink: #f3efe4;
+	--ngx-muted: #c3b9a8;
+	--ngx-red: #ff7a68;
+	--ngx-note: #4a3d13;
+	--ngx-tape: rgba(214, 190, 140, 0.35);
+	--ngx-shade: rgba(12, 8, 4, 0.55);
+	--ngx-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+	--sl-color-white: #fffaf0;
+	--sl-color-gray-1: #f3efe4;
+	--sl-color-gray-2: #ddd4c4;
+	--sl-color-gray-3: #b4a998;
+	--sl-color-gray-4: #6d6153;
+	--sl-color-gray-5: #43392d;
+	--sl-color-gray-6: #322a21;
+	--sl-color-black: #1d1915;
+	--sl-color-bg: #1d1915;
+	--sl-color-bg-nav: var(--ngx-paper);
+	--sl-color-bg-sidebar: var(--ngx-paper);
+	--sl-color-hairline: #5c4f3e;
+	--sl-color-hairline-light: #5c4f3e;
+	--sl-color-hairline-shade: #5c4f3e;
+	--sl-color-accent-low: #4a1d16;
+	--sl-color-accent: #c22f1e;
+	--sl-color-accent-high: #ffb3a7;
+	--sl-color-text-accent: #ffb3a7;
+}
+
+/* Terang (default desain UAS): kertas krem, tinta hitam, stempel merah. */
+:root[data-theme='light'] {
+	--ngx-paper: #f3efe4;
+	--ngx-ink: #1d1a17;
+	--ngx-muted: #5c554c;
+	--ngx-red: #c22f1e;
+	--ngx-note: #f9dc6b;
+	--ngx-tape: rgba(214, 186, 128, 0.7);
+	--ngx-shade: rgba(0, 0, 0, 0);
+	--ngx-shadow: 0 6px 16px rgba(60, 35, 10, 0.3);
+	--sl-color-white: #1d1a17;
+	--sl-color-gray-1: #27231f;
+	--sl-color-gray-2: #38332d;
+	--sl-color-gray-3: #5c554c;
+	--sl-color-gray-4: #8d8477;
+	--sl-color-gray-5: #cfc7b5;
+	--sl-color-gray-6: #e7e1d1;
+	--sl-color-gray-7: #ece7da;
+	--sl-color-black: #f3efe4;
+	--sl-color-bg: #f3efe4;
+	--sl-color-hairline: #cbbfa6;
+	--sl-color-hairline-light: #cbbfa6;
+	--sl-color-hairline-shade: #cbbfa6;
+	--sl-color-accent-low: #f4d6cf;
+	--sl-color-accent: #c22f1e;
+	--sl-color-accent-high: #7d1c10;
+	--sl-color-text-accent: #1f3f8f;
+}
+
+/* Latar kardus */
+body::before {
+	content: '';
+	position: fixed;
+	inset: 0;
+	z-index: -1;
+	background:
+		linear-gradient(var(--ngx-shade), var(--ngx-shade)),
+		#b98f5e url('/img/kardus.jpg') center / cover;
+}
+body {
+	background: transparent;
+}
+html {
+	background: #b98f5e;
+}
+
+/* Kop: seperti bagian atas label pengiriman */
+header.header {
+	border-bottom: 4px solid var(--ngx-ink);
+}
+.site-title {
+	font-family: var(--ngx-head);
+	text-transform: uppercase;
+	color: var(--ngx-ink);
+}
+
+/* Lembar kertas untuk judul dan isi */
+.content-panel {
+	border: 0;
+	padding-block: 0;
+}
+.content-panel > .sl-container {
+	position: relative;
+	background: var(--ngx-paper);
+	box-shadow: var(--ngx-shadow);
+	padding: 1.5rem clamp(1rem, 3vw, 2.25rem);
+}
+.content-panel:first-of-type {
+	margin-top: 1.75rem;
+}
+.content-panel:first-of-type > .sl-container {
+	border-bottom: 4px solid var(--ngx-ink);
+}
+.content-panel:first-of-type > .sl-container::before {
+	content: '';
+	position: absolute;
+	top: -0.8rem;
+	left: -1rem;
+	width: 6rem;
+	height: 1.6rem;
+	background: var(--ngx-tape);
+	transform: rotate(-24deg);
+}
+.content-panel + .content-panel {
+	border: 0;
+	margin-bottom: 1.5rem;
+}
+.content-panel + .content-panel > .sl-container {
+	margin-top: 0.75rem;
+}
+
+h1,
+.sl-markdown-content h2 {
+	font-family: var(--ngx-head);
+	font-weight: 400;
+}
+h1#_top {
+	text-transform: uppercase;
+}
+.sl-markdown-content h2 {
+	padding-bottom: 0.35rem;
+	border-bottom: 3px solid var(--ngx-ink);
+}
+.sl-markdown-content h3 {
+	font-family: var(--ngx-hand);
+	font-weight: 400;
+	color: var(--ngx-red);
+}
+
+/* Menu samping: daftar isi manifes */
+.sidebar-content .large {
+	font-family: var(--ngx-head);
+	font-weight: 400;
+	text-transform: uppercase;
+	font-size: var(--sl-text-sm);
+}
+.sidebar-content a[aria-current='page'] {
+	background: var(--sl-color-accent);
+	color: #fff;
+}
+starlight-toc h2,
+mobile-starlight-toc summary {
+	font-family: var(--ngx-head);
+	font-weight: 400;
+}
+.right-sidebar-panel {
+	background: var(--ngx-paper);
+	box-shadow: var(--ngx-shadow);
+	padding: 0.75rem 1rem;
+	margin: 1.75rem 0.75rem 0;
+}
+
+/* Tabel: struk */
+.sl-markdown-content table {
+	font-family: var(--ngx-mono);
+	font-size: var(--sl-text-sm);
+}
+.sl-markdown-content th,
+.sl-markdown-content td {
+	border-bottom: 1px dashed var(--sl-color-gray-4);
+}
+.sl-markdown-content th {
+	border-bottom: 3px solid var(--ngx-ink);
+}
+
+/* Catatan tempel */
+.sl-markdown-content blockquote,
+.sl-markdown-content .starlight-aside {
+	background: var(--ngx-note);
+	border: 0;
+	box-shadow: var(--ngx-shadow);
+	padding: 1rem 1.25rem;
+	color: var(--ngx-ink);
+}
+.sl-markdown-content blockquote {
+	font-family: var(--ngx-hand);
+	font-size: var(--sl-text-lg);
+}
+
+/* Foto polaroid */
+.sl-markdown-content img:not(.sprite, .portrait-grid img, .letter img) {
+	background: #fbfaf5;
+	padding: 0.5rem 0.5rem 1.5rem;
+	box-shadow: var(--ngx-shadow);
+}
+
 .sl-markdown-content img.sprite {
 	display: inline-block;
 	height: 3rem;
@@ -23,10 +215,12 @@
 	vertical-align: middle;
 	margin: 0;
 }
+
+/* Stiker tokoh dengan label nama */
 .portrait-grid {
 	display: grid;
 	grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
-	gap: 1rem;
+	gap: 1.25rem;
 }
 .portrait-grid figure {
 	margin: 0;
@@ -35,6 +229,103 @@
 .portrait-grid img {
 	width: 100%;
 	height: auto;
-	border-radius: 1rem;
-	background: var(--sl-color-gray-6);
+	background: #fbfaf5;
+	padding: 0.4rem;
+	border-radius: 1.25rem;
+	box-shadow: var(--ngx-shadow);
+	transform: rotate(-2deg);
+}
+.portrait-grid figure:nth-child(even) img {
+	transform: rotate(2deg);
+}
+.portrait-grid figcaption {
+	margin-top: 0.5rem;
+	font-family: var(--ngx-hand);
+}
+
+/* Surat peringatan (halaman cerita dan beranda) */
+.letter {
+	position: relative;
+	background: var(--ngx-paper);
+	border: 2px solid var(--ngx-ink);
+	box-shadow: var(--ngx-shadow);
+	padding: 1.25rem 1.5rem;
+	font-family: var(--ngx-mono);
+}
+.letter .letter-title {
+	margin: 0;
+	font-family: var(--ngx-head);
+	text-transform: uppercase;
+	color: var(--ngx-red);
+}
+.letter .letter-amount {
+	display: table;
+	margin-inline: auto;
+	padding: 0.25rem 1.5rem;
+	font-family: var(--ngx-head);
+	font-size: var(--sl-text-4xl);
+	border: 3px solid var(--ngx-red);
+	border-radius: 50%;
+	transform: rotate(-2deg);
+}
+
+/* Beranda: label resi */
+.hero {
+	position: relative;
+	margin-block: 1.5rem;
+	padding: clamp(1.5rem, 4vw, 3rem);
+	background: var(--ngx-paper);
+	box-shadow: var(--ngx-shadow);
+}
+.hero h1 {
+	font-family: var(--ngx-head);
+	text-transform: uppercase;
+}
+.hero .tagline {
+	font-family: var(--ngx-hand);
+	color: var(--ngx-red);
+}
+.hero::after {
+	content: 'FRAGILE';
+	position: absolute;
+	right: 1.25rem;
+	bottom: -0.9rem;
+	padding: 0.1rem 0.9rem;
+	font-family: var(--ngx-head);
+	font-size: var(--sl-text-xl);
+	color: var(--ngx-red);
+	background: var(--ngx-paper);
+	border: 3px double var(--ngx-red);
+	transform: rotate(-6deg);
+}
+.hero img {
+	box-shadow: var(--ngx-shadow);
+	transform: rotate(2deg);
+}
+.sl-link-button {
+	border-radius: 0;
+	font-family: var(--ngx-head);
+	text-transform: uppercase;
+}
+
+/* Kartu: potongan kertas berselotip */
+.sl-markdown-content .card,
+.sl-markdown-content .sl-link-card {
+	background: var(--ngx-paper);
+	border: 2px solid var(--ngx-ink);
+	border-radius: 0;
+	box-shadow: var(--ngx-shadow);
+}
+.sl-markdown-content .card .title {
+	font-family: var(--ngx-head);
+	font-weight: 400;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.sl-link-card {
+		transition: transform 0.15s;
+	}
+	.sl-link-card:hover {
+		transform: rotate(-1deg);
+	}
 }

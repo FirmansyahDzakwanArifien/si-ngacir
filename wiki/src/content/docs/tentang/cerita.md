@@ -5,6 +5,15 @@ description: Kisah Masbro, capybara pemilik Kedai Chill yang harus melunasi tung
 
 > Masbro, capybara paling santai sekota, harus melunasi tunggakan sewa Kedai Chill dalam lima hari. Satu-satunya kerja yang dibayar harian adalah kurir masa percobaan di Ngacir Express. Namun, tekanan waktu, lalu lintas, rintangan, dan risiko kerusakan paket dapat memotong upahnya dan mengancam kedai kesayangannya.
 
+## Surat yang memulai semuanya
+
+<div class="letter">
+<p class="letter-title">Surat Peringatan ke-3</p>
+<p>Kepada Masbro, pemilik Kedai Chill. Sewa kedai menunggak:</p>
+<p class="letter-amount">Rp350.000</p>
+<p>Lunasi dalam 5 hari atau kedai dikosongkan.</p>
+</div>
+
 ## Dunia
 
 **Kota Ngacir** adalah kota metropolitan hewan yang padat, bising, dan serba buru-buru. Semua orang ngebut, semua orang dikejar rating.
@@ -28,6 +37,10 @@ Di tengahnya ada **Kedai Chill**, kedai minum dan kolam air hangat milik Masbro,
 **Sampai akhirnya**, kalau semua berjalan lancar, Masbro mengantar Patung Kristal Jeruk di hari kelima, resmi diangkat menjadi kurir tetap, dan sewa Kedai Chill lunas.
 
 Nasib Masbro dan Kedai Chill ada di tanganmu.
+
+## Paket adalah nyawanya
+
+Masbro dipilih jadi kurir karena wataknya: *chill* dan tenang dalam situasi apa pun. Di jalan ia tidak punya nyawa yang bisa habis. Yang dipertaruhkan isi kardusnya: ambil di kios pengirim, seberangi kota, serahkan seutuh mungkin. Tabrakan mengurangi kondisi paket, pelanggan menilai dengan bintang, dan bintang itu ikut menentukan apakah Kedai Chill selamat.
 
 ## Konflik utama: ngebut atau santai?
 
@@ -55,6 +68,8 @@ Setelah Hari 5, total tabungan dibandingkan dengan tunggakan sewa **Rp350.000**.
 
 Setelah lulus, layar rekap (menu utama → **Lanjutkan**) membuka **Shift Malam**: tombol **Main Lagi** untuk setiap hari. Kedai Chill tetap butuh biaya operasional, jadi kamu bisa terus mengumpulkan koin tanpa Mulai Baru.
 
+Lulus Hari 5 juga membuka **Mode Endless (Shift Lembur)**: jalan yang terus menyambung, order datang tanpa jeda, dan rekor skor tersimpan di perangkat.
+
 :::note[Diadaptasi dari naskah Writer Story]
-Cerita ini diadaptasi dari dokumen cerita tim Writer Story (Oktober 2026). Dokumen aslinya menggambarkan game balap skuter, jadi beberapa bagian disesuaikan dengan cara main menyeberang jalan: Masbro menjadi kurir jalan kaki, dan "ngacir" diwujudkan lewat power-up sepatu dan mode panik Pak Buldog. Mode tanpa batas dengan rute acak, leaderboard, dan paket absurd masih menjadi rencana berikutnya.
+Cerita ini diadaptasi dari dokumen cerita tim Writer Story (Oktober 2026). Dokumen aslinya menggambarkan game balap skuter, jadi beberapa bagian disesuaikan dengan cara main menyeberang jalan: Masbro menjadi kurir jalan kaki, dan "ngacir" diwujudkan lewat power-up sepatu dan mode panik Pak Buldog. Mode tanpa batas sudah hadir sebagai Shift Lembur; leaderboard global dan paket absurd masih rencana.
 :::

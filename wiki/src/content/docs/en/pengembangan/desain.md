@@ -3,7 +3,7 @@ title: Game Design
 description: A summary of the Si Ngacir Game Design Document. Concept, unique selling point, core loop, package system, ratings, and level design.
 ---
 
-This page summarizes the Si Ngacir **Game Design Document (GDD)** written by Varmintz KW Studio.
+This page summarizes the Si Ngacir **Game Design Document (GDD)** written by Varmintz KW Studio (27 September 2026, revised 21 November 2026).
 
 ## Overview
 
@@ -77,15 +77,27 @@ On arrival, players don't just see a *LEVEL COMPLETED* message; they receive a *
 
 ## Level design
 
-| Level | Name | Package | Focus |
-| --- | --- | --- | --- |
-| 1 | Introduction | Hot Fritters | Introduces moving, crossing, collisions, and delivery; an impatient customer |
-| 2 | Heavy Delivery | Birthday Cake & Betta Tank | Adjusting timing to slower steps |
-| 3 | Time Pressure | Ice Cream | The tightest ETA through alleys full of potholes |
-| 4 | Traffic Challenge | VIP Laptop | More and faster vehicles in a storm, combined hazards |
-| 5 | Final Delivery | Crystal Orange Statue | Combines movement, timing, dodging, package management, and route choice |
+Difficulty rises through hazards **and** package traits. The GDD's sample packages were replaced to follow the Story Writer team's Kedai Chill script; each level keeps its role.
 
-The packages and day titles follow the Story Writer team's Kedai Chill script (see [The Five Days](/en/bermain/hari/)).
+| Level | GDD focus | GDD sample package | Package in the game |
+| --- | --- | --- | --- |
+| 1 | Introduction: move, cross, collide, deliver | Pillow | Hot Fritters |
+| 2 | Heavy Delivery: slower steps | Water gallon | Birthday Cake & Betta Tank |
+| 3 | Fragile Delivery: easily damaged | Eggs | Ice Cream (tightest ETA) |
+| 4 | Traffic Challenge: more and faster vehicles | Sensitive goods | VIP Laptop in a storm |
+| 5 | Final Delivery: every mechanic combined | Final package | Crystal Orange Statue |
+
+## Monetization & economy (GDD section 12)
+
+A non-intrusive free-to-play model: every paid item is purely cosmetic, with no gacha and no forced ads, and the story can be finished without buying anything.
+
+| GDD item | Status in the game |
+| --- | --- |
+| Ngacir Reward System: coins and awards for performance | Coins from the road, deliveries, and the Night Shift; achievement reward items |
+| Masbro Shop: Free, Standard, Rare items | Available ([Masbro Shop](/en/fitur/toko/)) |
+| Cosmetic IAP for Legend items | Can be previewed, not sold yet |
+| Coin top-up packs | Not available |
+| Optional rewarded ads: Second Chance or double coins | Not available |
 
 ## Audio & visuals
 
